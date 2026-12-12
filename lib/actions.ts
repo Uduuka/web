@@ -76,7 +76,9 @@ export const getProfile = async(uid?: string) => {
 }
 
 export const signout = async() => {
-   return (await createClient()).auth.signOut()
+   // Only this browser. The default scope is global, which would also sign the account out of
+   // DolineMarket, Doline Store and Doline Rider on every phone.
+   return (await createClient()).auth.signOut({ scope: "local" })
 }
 
 export const fetchCategories = async(filters?: {catSlug?: string, subCateSlug?: string}) => {
